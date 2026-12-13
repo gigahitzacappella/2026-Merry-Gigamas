@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>메리기가마스 | 2026 기가히츠 하반기 정기공연</title>
+  <meta name="description" content="2026 기가히츠 하반기 정기공연 - 메리기가마스. 12월 26일 오후 4시, 서교스퀘어" />
+
+  <!-- 카카오톡 등으로 공유할 때 보이는 미리보기 정보 -->
+  <meta property="og:title" content="메리기가마스 🎄 기가히츠 아카펠라 정기공연" />
+  <meta property="og:description" content="12월 26일(토) 오후 4시 · 마포구 양화로 72 서교스퀘어" />
+  <meta property="og:image" content="poster.jpg" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #120f0b;
+      --card: rgba(255, 244, 222, 0.06);
+      --line: rgba(255, 230, 190, 0.18);
+      --text: #f6efe3;
+      --sub: #c9bba3;
+      --gold: #f3cf8a;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Gowun Dodum', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(120, 95, 50, 0.35), transparent 60%),
+        radial-gradient(ellipse at 80% 40%, rgba(70, 80, 50, 0.25), transparent 60%),
+        var(--bg);
+      min-height: 100vh;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* 전구 불빛(보케) 효과 */
+    .bokeh { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .bokeh span {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 226, 170, 0.55), rgba(255, 226, 170, 0) 70%);
+      filter: blur(2px);
+      animation: twinkle 6s ease-in-out infinite;
+    }
+    .bokeh span:nth-child(1) { width: 90px;  height: 90px;  top: 8%;  left: 70%; animation-delay: 0s; }
+    .bokeh span:nth-child(2) { width: 50px;  height: 50px;  top: 22%; left: 12%; animation-delay: 1.5s; }
+    .bokeh span:nth-child(3) { width: 120px; height: 120px; top: 55%; left: 80%; animation-delay: 3s; }
+    .bokeh span:nth-child(4) { width: 70px;  height: 70px;  top: 70%; left: 8%;  animation-delay: 2s; }
+    .bokeh span:nth-child(5) { width: 40px;  height: 40px;  top: 40%; left: 45%; animation-delay: 4s; }
+    .bokeh span:nth-child(6) { width: 100px; height: 100px; top: 88%; left: 55%; animation-delay: 1s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50%      { opacity: 0.9;  transform: scale(1.1); }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 48px 22px 64px;
+    }
+
+    /* 상단 타이틀 */
+    .hero { text-align: center; margin-bottom: 40px; }
+    .hero .club {
+      font-size: 0.95rem;
+      color: var(--sub);
+      letter-spacing: 0.08em;
+    }
+    .hero h1 {
+      font-family: 'Nanum Pen Script', cursive;
+      font-size: clamp(4rem, 18vw, 6rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 10px 0 8px;
+      text-shadow: 0 0 24px rgba(255, 220, 160, 0.35);
+    }
+    .hero .subtitle { font-size: 1rem; color: var(--gold); }
+
+    /* 카드 공통 */
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 22px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(6px);
+    }
+    section h2 {
+      font-family: 'Nanum Pen Script', cursive;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    /* 공연 정보 */
+    .info-row {
+      display: flex;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--line);
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row .label { flex: 0 0 56px; color: var(--sub); }
+    .info-row .value { flex: 1; }
+    .price-sub { color: var(--gold); font-size: 0.92rem; }
+
+    /* 참여 팀 */
+    .teams { list-style: none; counter-reset: team; }
+    .teams li {
+      counter-increment: team;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 1.08rem;
+    }
+    .teams li:last-child { border-bottom: none; }
+    .teams li::before {
+      content: counter(team);
+      flex: 0 0 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      color: var(--bg);
+      background: var(--gold);
+    }
+    .note { margin-top: 10px; font-size: 0.85rem; color: var(--sub); }
+
+    /* 버튼 */
+    .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      flex: 1 1 140px;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      color: var(--text);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .btn.primary { background: var(--gold); color: #2a2116; border: none; font-weight: bold; }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--sub);
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bokeh"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+  <main>
+    <!-- 타이틀 -->
+    <header class="hero">
+      <p class="club">기가히츠 아카펠라 공연해요</p>
+      <h1>메리기가마스</h1>
+      <p class="subtitle">2026 기가히츠 하반기 정기공연</p>
+    </header>
+
+    <!-- 공연 정보 -->
+    <section>
+      <h2>공연 정보</h2>
+      <div class="info-row">
+        <span class="label">일시</span>
+        <span class="value">2026년 12월 26일 (토) 오후 4시</span>
+      </div>
+      <div class="info-row">
+        <span class="label">장소</span>
+        <span class="value">서교스퀘어<br />서울 마포구 양화로 72</span>
+      </div>
+      <div class="info-row">
+        <span class="label">티켓</span>
+        <span class="value">
+          전석 15,000원<br />
+          <span class="price-sub">사전예약 시 10,000원</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- 참여 팀 -->
+    <section>
+      <h2>참여 팀</h2>
+      <ol class="teams">
+        <li>놀면뭐하니</li>
+        <li>와글와글</li>
+        <li>MENIP</li>
+        <li>재누이</li>
+        <li>오성과 화음</li>
+        <li>INTPO</li>
+        <li>개돼지</li>
+        <li>ETA</li>
+        <li>그루브칠드런</li>
+      </ol>
+      <p class="note">※ 공연 순서는 현장 사정에 따라 변경될 수 있습니다.</p>
+    </section>
+
+    <!-- 오시는 길 -->
+    <section>
+      <h2>오시는 길</h2>
+      <p>서울 마포구 양화로 72 서교스퀘어</p>
+      <div class="btns">
+        <a class="btn" href="https://map.naver.com/p/search/서울 마포구 양화로 72" target="_blank" rel="noopener">네이버 지도</a>
+        <a class="btn" href="https://map.kakao.com/?q=서울 마포구 양화로 72" target="_blank" rel="noopener">카카오맵</a>
+      </div>
+    </section>
+
+    <!-- 예매 및 문의 -->
+    <section>
+      <h2>예매 및 문의</h2>
+      <p>사전예약 시 10,000원에 관람하실 수 있어요!</p>
+      <div class="btns">
+        <!-- 아래 href의 # 부분을 실제 링크로 바꿔주세요 -->
+        <a class="btn primary" href="#" target="_blank" rel="noopener">사전예약 하기</a>
+        <a class="btn" href="#" target="_blank" rel="noopener">인스타그램 문의</a>
+      </div>
+    </section>
+
+    <footer>
+      🎄 Merry Gigamas! 🎄<br />
+      © 2026 기가히츠 아카펠라
+    </footer>
+  </main>
+</body>
+</html>
