@@ -117,9 +117,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 10px 0;
       border-bottom: 1px dashed var(--line);
-      font-size: 1.08rem;
     }
     .teams li:last-child { border-bottom: none; }
     .teams li::before {
@@ -133,7 +131,75 @@
       color: var(--bg);
       background: var(--gold);
     }
+    .team-btn {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      font-size: 1.08rem;
+      text-align: left;
+      cursor: pointer;
+    }
+    .team-btn .arrow { color: var(--gold); font-size: 1.4rem; transition: transform 0.2s; }
+    .team-btn:hover .arrow,
+    .team-btn:focus-visible .arrow { transform: translateX(4px); }
     .note { margin-top: 10px; font-size: 0.85rem; color: var(--sub); }
+
+    /* 팀 소개 팝업 */
+    .modal {
+      border: 1px solid var(--line);
+      padding: 0;
+      margin: auto;
+      width: min(92vw, 480px);
+      max-height: 88vh;
+      border-radius: 20px;
+      background: #1d1812;
+      color: var(--text);
+      overflow: hidden;
+    }
+    .modal[open] { animation: pop 0.25s ease; }
+    .modal::backdrop { background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(3px); }
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
+      to   { opacity: 1; transform: none; }
+    }
+    .modal-inner { position: relative; max-height: 88vh; overflow-y: auto; }
+    .modal-inner img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #2a231a;
+    }
+    .modal-body { padding: 20px 22px 28px; }
+    .modal-body h3 {
+      font-family: 'Nanum Pen Script', cursive;
+      font-size: 2.5rem;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--gold);
+    }
+    .modal-members { color: var(--sub); font-size: 0.9rem; margin: 4px 0 12px; }
+    .modal-intro { white-space: pre-line; }
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
 
     /* 버튼 */
     .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
@@ -192,19 +258,22 @@
     <!-- 참여 팀 -->
     <section>
       <h2>참여 팀</h2>
-      <ol class="teams">
-        <li>놀면뭐하니</li>
-        <li>와글와글</li>
-        <li>MENIP</li>
-        <li>재누이</li>
-        <li>오성과 화음</li>
-        <li>INTPO</li>
-        <li>개돼지</li>
-        <li>ETA</li>
-        <li>그루브칠드런</li>
-      </ol>
-      <p class="note">※ 공연 순서는 현장 사정에 따라 변경될 수 있습니다.</p>
+      <ol class="teams" id="team-list"></ol>
+      <p class="note">※ 팀 이름을 누르면 팀 소개를 볼 수 있어요.<br />※ 공연 순서는 현장 사정에 따라 변경될 수 있습니다.</p>
     </section>
+
+    <!-- 팀 소개 팝업 -->
+    <dialog class="modal" id="team-modal">
+      <div class="modal-inner">
+        <button type="button" class="modal-close" aria-label="닫기">✕</button>
+        <img id="modal-photo" alt="" />
+        <div class="modal-body">
+          <h3 id="modal-name"></h3>
+          <p class="modal-members" id="modal-members"></p>
+          <p class="modal-intro" id="modal-intro"></p>
+        </div>
+      </div>
+    </dialog>
 
     <!-- 오시는 길 -->
     <section>
@@ -232,5 +301,69 @@
       © 2026 기가히츠 아카펠라
     </footer>
   </main>
-</body>
+<script>
+    // ===== 팀 정보: 이 부분만 수정하면 됩니다 =====
+    const teams = [
+      {
+        name: "놀면뭐하니",
+        photo: "images/teams/1.nol.jpg",
+        members: "S 정진영 / A 김아영 / T 지창선 / Br 김태현 / B 최재원",
+        intro: "무대가 없으면 만들면 되지, 놀면 뭐하니! 각자의 팀 사정으로 이번 시즌을 쉴 뻔했던 아카펠라 보컬들이 모여 만든 프로젝트 팀입니다. 결성과 동시에 다른 팀 스케줄까지 줄줄이 잡혀버린'전혀 놀지 못하는' 멤버들의 반전 하모니, 지금 만나보세요!"
+      },
+      { name: "와글와글",     photo: "images/teams/2.wagul.jpg",     members: "S 김지수 / A 박은정 / T 김동현 / Br 이상혁 / B 조계신", intro: "와글와글은 이번 시즌 처음 발을 내딛은 플러스팀입니다. 연습실에 모이면 노래보다 수다가 먼저 시작될 만큼 시끌벅적하지만, 음악이 흐르는 순간만큼은 서로의 목소리에 귀 기울이며 하나의 하모니를 만들어가고 있습니다. 아직은 서툴지만 누구보다 즐겁게 준비한 첫 무대, 와글와글의 신선한 하모니를 즐겨주세요!" },
+      { name: "MENIP",        photo: "images/teams/3.menip.jpg",     members: "T 안건영 / T 박원희 / Br 지창선 / Br 구명석 / B 남종식", intro: "남자들(MEN)이 맨입으로 목소리만 모아 노래하는 유일한 남성 플러스팀 MENIP 입니다! 결코 쉽지 않은 여정이었지만 저희들의 첫 공연을 기가히츠에서 함께 할 수 있어서 행복합니다! 🫡🎶 처음이라 어색하고 부족한 부분이 있을 순 있겠지만 최선을 다할테니 큰 응원 부탁드립니다! 👍" },
+      { name: "재누이",       photo: "images/teams/4.jaenui.jpg",    members: "S 탁현정 / M 김현화 / A 백이화 / T 장주연 / Br 김민지 / B 최재원", intro: "막내 재원이와 다섯 누이가 모인 아카펠라 팀, 재원과 오누이입니다. 다들 아는 노래 한 곡쯤 고를 법도 한데, 저희는 그런 거 없이 라트비아, 리투아니아의 곡을 골라왔습니다. 제목부터 발음 연습이 필요한, 범상치 않은 노래 세 곡! 처음 듣는 게 정상입니다. 편하게, 재밌게 즐겨주세요!" },
+      { name: "오성과 화음",  photo: "images/teams/5.osung.jpg",    members: "S 박소다 / A 최은주 / T 김윤호 / Br 손윤호 / B 허용찬 / P 김현화", intro: "오성과 화음은 다섯 명의 성(姓)이 모두 다른 사람이 모여 함께 화음을 만들어가가자는 의미에서 만들어진 플러스팀입니다. 아직은 서툴지만 서로의 목소리에 귀 기울이고, 함께 배우며 조금씩 하나의 하모니를 만들어가고 있습니다." },
+      { name: "INTPO",        photo: "images/teams/6.intpo.jpg",     members: "T 박현서 / T 김준 / Br 최효철 / B 조계신", intro: "INTP 성격 4명이 모인 걸로 모자라 혈액형까지 모조리 O형이라는 소름돋는 사실! 인티포의 특별한 화음을 즐겨주세요~" },
+      { name: "개돼지",       photo: "images/teams/7.gae.jpg",    members: "S 최지은 / A 손규원 / T 손윤호 / Br/P 강병범 / B 이종성", intro: "코로나로 기가히츠뿐만 아니라 아카펠라의 숨통이 막혀있던 시절 용기있게 결성된 팀으로, 우연히 개띠와 돼지띠 멤버들로 구성되어 있어 팀명을 개돼지로 하게 되었습니다. 바쁜 현생 속에도 마음 한 구석에는 항상 노래에 대한 열정을 품고 살아가고 있답니다! 크리스마스를 맞아 흥이 넘치는 노래를 많이많이 준비했으니 맘껏 즐겨주세요!" },
+      { name: "ETA",          photo: "images/teams/8.eta.jpg",       members: "S 김소연 / A 김현화 / T 박현서 / Br 지창선 / B 정호영", intro: "오랜 기간동안 리얼그룹의 노래를 하고싶다는 욕망을 보인 네 명의 멤버. 드디어 소프라노 소연이라는 별을 찾았습니다! 하지만 그들은 연습에 도착하지 못한 리더를 애타게 부르는데... 음악만큼은 완벽한 호흡으로, 등장 시간만큼은 조금 자유로운 ETA" },
+      { name: "그루브칠드런", photo: "images/teams/9.groove.jpg",    members: "S 최지은 / S 탁현정 / A 전민아 / T 이형원 / Br 최효철 / B 정호영 / P 최명기", intro: "올해로 결성 11주년을 맞이한 기가히츠의 실력파 7인조 아카펠라 그룹, 그루브칠드런(Groove7dren)입니다. 일곱 개의 서로 다른 목소리로 풍성한 하모니와 섬세한 그루브를 만들어가며, 오랜 시간 함께 음악을 즐겨온 팀입니다. 지난 7월 단독공연을 마치고, 매년 함께했던 기가히츠 정기공연 무대에 드디어 다시 인사드리게 되었습니다. 그리웠던 무대, 반가운 사람들, 그리고 함께 나눌 수 있는 음악이 있기에 더욱 설레는 순간입니다. 오랫동안 쌓아온 저희만의 하모니와 그루브로 오늘 이 무대를 멋지게 채워보겠습니다!" }
+    ];
+    // =============================================
+
+    const list    = document.getElementById("team-list");
+    const modal   = document.getElementById("team-modal");
+    const photo   = document.getElementById("modal-photo");
+    const nameEl  = document.getElementById("modal-name");
+    const members = document.getElementById("modal-members");
+    const intro   = document.getElementById("modal-intro");
+
+    // 팀 목록 만들기
+    teams.forEach((team) => {
+      const li  = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "team-btn";
+      btn.innerHTML = '<span class="team-name"></span><span class="arrow">›</span>';
+      btn.querySelector(".team-name").textContent = team.name;
+      btn.addEventListener("click", () => openTeam(team));
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+
+    // 팝업 열기
+    function openTeam(team) {
+      nameEl.textContent  = team.name;
+      members.textContent = team.members || "";
+      members.style.display = team.members ? "block" : "none";
+      intro.textContent   = team.intro || "";
+
+      if (team.photo) {
+        photo.style.display = "block";
+        photo.src = team.photo;
+        photo.alt = team.name + " 팀 사진";
+      } else {
+        photo.style.display = "none";
+      }
+      modal.showModal();
+      modal.querySelector(".modal-inner").scrollTop = 0;
+    }
+
+    // 사진 파일이 없거나 경로가 틀리면 사진 영역 숨기기
+    photo.addEventListener("error", () => { photo.style.display = "none"; });
+
+    // 닫기: X 버튼, 바깥 영역 클릭, ESC 키(기본 지원)
+    modal.querySelector(".modal-close").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+  </body>
 </html>
