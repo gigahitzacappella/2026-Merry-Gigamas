@@ -145,6 +145,20 @@
       text-align: left;
       cursor: pointer;
     }
+
+    /* 팀 이름 아래 곡 제목 스타일 */
+.team-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.team-songs {
+  font-size: 0.82rem;
+  color: var(--sub);
+  opacity: 0.9;
+}
     .team-btn .arrow { color: var(--gold); font-size: 1.4rem; transition: transform 0.2s; }
     .team-btn:hover .arrow,
     .team-btn:focus-visible .arrow { transform: translateX(4px); }
@@ -304,18 +318,19 @@
     const teams = [
       {
         name: "놀면뭐하니",
+        songs: "소문의 낙원 · 어떻게 이별까지 사랑하겠어, 널 사랑하는 거지 · That's Christmas to Me",
         photo: "images/1.nol.jpg",
         members: "S 정진영 / A 김아영 / T 지창선 / Br 김태현 / B 최재원",
         intro: "무대가 없으면 만들면 되지, 놀면 뭐하니! 각자의 팀 사정으로 이번 시즌을 쉴 뻔했던 아카펠라 보컬들이 모여 만든 프로젝트 팀입니다. 결성과 동시에 다른 팀 스케줄까지 줄줄이 잡혀버린'전혀 놀지 못하는' 멤버들의 반전 하모니, 지금 만나보세요!"
       },
-      { name: "와글와글",     photo: "images/2.wagul.jpg",     members: "S 김지수 / A 박은정 / T 김동현 / Br 이상혁 / B 조계신", intro: "와글와글은 이번 시즌 처음 발을 내딛은 플러스팀입니다. 연습실에 모이면 노래보다 수다가 먼저 시작될 만큼 시끌벅적하지만, 음악이 흐르는 순간만큼은 서로의 목소리에 귀 기울이며 하나의 하모니를 만들어가고 있습니다. 아직은 서툴지만 누구보다 즐겁게 준비한 첫 무대, 와글와글의 신선한 하모니를 즐겨주세요!" },
-      { name: "MENIP",        photo: "images/3.menip.jpg",     members: "T 안건영 / T 박원희 / Br 지창선 / Br 구명석 / B 남종식", intro: "남자들(MEN)이 맨입으로 목소리만 모아 노래하는 유일한 남성 플러스팀 MENIP 입니다! 결코 쉽지 않은 여정이었지만 저희들의 첫 공연을 기가히츠에서 함께 할 수 있어서 행복합니다! 🫡🎶 처음이라 어색하고 부족한 부분이 있을 순 있겠지만 최선을 다할테니 큰 응원 부탁드립니다! 👍" },
-      { name: "재누이",       photo: "images/4.jaenui.jpg",    members: "S 탁현정 / M 김현화 / A 백이화 / T 장주연 / Br 김민지 / B 최재원", intro: "막내 재원이와 다섯 누이가 모인 아카펠라 팀, 재원과 오누이입니다. 다들 아는 노래 한 곡쯤 고를 법도 한데, 저희는 그런 거 없이 라트비아, 리투아니아의 곡을 골라왔습니다. 제목부터 발음 연습이 필요한, 범상치 않은 노래 세 곡! 처음 듣는 게 정상입니다. 편하게, 재밌게 즐겨주세요!" },
-      { name: "오성과 화음",  photo: "images/5.osung.jpg",    members: "S 박소다 / A 최은주 / T 김윤호 / Br 손윤호 / B 허용찬 / P 김현화", intro: "오성과 화음은 다섯 명의 성(姓)이 모두 다른 사람이 모여 함께 화음을 만들어가가자는 의미에서 만들어진 플러스팀입니다. 아직은 서툴지만 서로의 목소리에 귀 기울이고, 함께 배우며 조금씩 하나의 하모니를 만들어가고 있습니다." },
-      { name: "INTPO",        photo: "images/6.intpo.jpg",     members: "T 박현서 / T 김준 / Br 최효철 / B 조계신", intro: "INTP 성격 4명이 모인 걸로 모자라 혈액형까지 모조리 O형이라는 소름돋는 사실! 인티포의 특별한 화음을 즐겨주세요~" },
-      { name: "개돼지",       photo: "images/7.gae.jpg",    members: "S 최지은 / A 손규원 / T 손윤호 / Br/P 강병범 / B 이종성", intro: "코로나로 기가히츠뿐만 아니라 아카펠라의 숨통이 막혀있던 시절 용기있게 결성된 팀으로, 우연히 개띠와 돼지띠 멤버들로 구성되어 있어 팀명을 개돼지로 하게 되었습니다. 바쁜 현생 속에도 마음 한 구석에는 항상 노래에 대한 열정을 품고 살아가고 있답니다! 크리스마스를 맞아 흥이 넘치는 노래를 많이많이 준비했으니 맘껏 즐겨주세요!" },
-      { name: "ETA",          photo: "images/8.eta.jpg",       members: "S 김소연 / A 김현화 / T 박현서 / Br 지창선 / B 정호영", intro: "오랜 기간동안 리얼그룹의 노래를 하고싶다는 욕망을 보인 네 명의 멤버. 드디어 소프라노 소연이라는 별을 찾았습니다! 하지만 그들은 연습에 도착하지 못한 리더를 애타게 부르는데... 음악만큼은 완벽한 호흡으로, 등장 시간만큼은 조금 자유로운 ETA⏰" },
-      { name: "그루브칠드런", photo: "images/9.groove.jpg",    members: "S 최지은 / S 탁현정 / A 전민아 / T 이형원 / Br 최효철 / B 정호영 / P 최명기", intro: "올해로 결성 11주년을 맞이한 기가히츠의 실력파 7인조 아카펠라 그룹, 그루브칠드런(Groove7dren)입니다. 일곱 개의 서로 다른 목소리로 풍성한 하모니와 섬세한 그루브를 만들어가며, 오랜 시간 함께 음악을 즐겨온 팀입니다. 지난 7월 단독공연을 마치고, 매년 함께했던 기가히츠 정기공연 무대에 드디어 다시 인사드리게 되었습니다. 그리웠던 무대, 반가운 사람들, 그리고 함께 나눌 수 있는 음악이 있기에 더욱 설레는 순간입니다. 오랫동안 쌓아온 저희만의 하모니와 그루브로 오늘 이 무대를 멋지게 채워보겠습니다!" }
+      { name: "와글와글",     songs: "바람의 속삭임 · Silent Night", photo: "images/2.wagul.jpg",     members: "S 김지수 / A 박은정 / T 김동현 / Br 이상혁 / B 조계신", intro: "와글와글은 이번 시즌 처음 발을 내딛은 플러스팀입니다. 연습실에 모이면 노래보다 수다가 먼저 시작될 만큼 시끌벅적하지만, 음악이 흐르는 순간만큼은 서로의 목소리에 귀 기울이며 하나의 하모니를 만들어가고 있습니다. 아직은 서툴지만 누구보다 즐겁게 준비한 첫 무대, 와글와글의 신선한 하모니를 즐겨주세요!" },
+      { name: "MENIP",        songs: "One Call Away · You", photo: "images/3.menip.jpg",     members: "T 안건영 / T 박원희 / Br 지창선 / Br 구명석 / B 남종식", intro: "남자들(MEN)이 맨입으로 목소리만 모아 노래하는 유일한 남성 플러스팀 MENIP 입니다! 결코 쉽지 않은 여정이었지만 저희들의 첫 공연을 기가히츠에서 함께 할 수 있어서 행복합니다! 🫡🎶 처음이라 어색하고 부족한 부분이 있을 순 있겠지만 최선을 다할테니 큰 응원 부탁드립니다! 👍" },
+      { name: "재누이",       songs: "Jumalo · Titity, Tatatoj · Atkal Un No Jauna", photo: "images/4.jaenui.jpg",    members: "S 탁현정 / M 김현화 / A 백이화 / T 장주연 / Br 김민지 / B 최재원", intro: "막내 재원이와 다섯 누이가 모인 아카펠라 팀, 재원과 오누이입니다. 다들 아는 노래 한 곡쯤 고를 법도 한데, 저희는 그런 거 없이 라트비아, 리투아니아의 곡을 골라왔습니다. 제목부터 발음 연습이 필요한, 범상치 않은 노래 세 곡! 처음 듣는 게 정상입니다. 편하게, 재밌게 즐겨주세요!" },
+      { name: "오성과 화음",  songs: "You've Got a Friend in Me · I Believe", photo: "images/5.osung.jpg",    members: "S 박소다 / A 최은주 / T 김윤호 / Br 손윤호 / B 허용찬 / P 김현화", intro: "오성과 화음은 다섯 명의 성(姓)이 모두 다른 사람이 모여 함께 화음을 만들어가가자는 의미에서 만들어진 플러스팀입니다. 아직은 서툴지만 서로의 목소리에 귀 기울이고, 함께 배우며 조금씩 하나의 하모니를 만들어가고 있습니다." },
+      { name: "INTPO",        songs: "Ebb Tide · And So it Goes", photo: "images/6.intpo.jpg",     members: "T 박현서 / T 김준 / Br 최효철 / B 조계신", intro: "INTP 성격 4명이 모인 걸로 모자라 혈액형까지 모조리 O형이라는 소름돋는 사실! 인티포의 특별한 화음을 즐겨주세요~" },
+      { name: "개돼지",       songs: "Issues · Merry Christmas, Happy Holidays · Dynamite×Butter", photo: "images/7.gae.jpg",    members: "S 최지은 / A 손규원 / T 손윤호 / Br/P 강병범 / B 이종성", intro: "코로나로 기가히츠뿐만 아니라 아카펠라의 숨통이 막혀있던 시절 용기있게 결성된 팀으로, 우연히 개띠와 돼지띠 멤버들로 구성되어 있어 팀명을 개돼지로 하게 되었습니다. 바쁜 현생 속에도 마음 한 구석에는 항상 노래에 대한 열정을 품고 살아가고 있답니다! 크리스마스를 맞아 흥이 넘치는 노래를 많이많이 준비했으니 맘껏 즐겨주세요!" },
+      { name: "ETA",          songs: "Bumblebee · Santamagic", photo: "images/8.eta.jpg",       members: "S 김소연 / A 김현화 / T 박현서 / Br 지창선 / B 정호영", intro: "오랜 기간동안 리얼그룹의 노래를 하고싶다는 욕망을 보인 네 명의 멤버. 드디어 소프라노 소연이라는 별을 찾았습니다! 하지만 그들은 연습에 도착하지 못한 리더를 애타게 부르는데... 음악만큼은 완벽한 호흡으로, 등장 시간만큼은 조금 자유로운 ETA⏰" },
+      { name: "그루브칠드런", songs: "Isn't She Lovely · Can We Talk · Dancing Queen", photo: "images/9.groove.jpg",    members: "S 최지은 / S 탁현정 / A 전민아 / T 이형원 / Br 최효철 / B 정호영 / P 최명기", intro: "올해로 결성 11주년을 맞이한 기가히츠의 실력파 7인조 아카펠라 그룹, 그루브칠드런(Groove7dren)입니다. 일곱 개의 서로 다른 목소리로 풍성한 하모니와 섬세한 그루브를 만들어가며, 오랜 시간 함께 음악을 즐겨온 팀입니다. 지난 7월 단독공연을 마치고, 매년 함께했던 기가히츠 정기공연 무대에 드디어 다시 인사드리게 되었습니다. 그리웠던 무대, 반가운 사람들, 그리고 함께 나눌 수 있는 음악이 있기에 더욱 설레는 순간입니다. 오랫동안 쌓아온 저희만의 하모니와 그루브로 오늘 이 무대를 멋지게 채워보겠습니다!" }
     ];
     // =============================================
 
@@ -332,8 +347,16 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "team-btn";
-      btn.innerHTML = '<span class="team-name"></span><span class="arrow">›</span>';
+      btn.innerHTML = `
+  <span class="team-info">
+    <span class="team-name"></span>
+    <span class="team-songs"></span>
+  </span>
+  <span class="arrow">›</span>
+`;
+
       btn.querySelector(".team-name").textContent = team.name;
+      btn.querySelector(".team-songs").textContent = team.songs || "";
       btn.addEventListener("click", () => openTeam(team));
       li.appendChild(btn);
       list.appendChild(li);
