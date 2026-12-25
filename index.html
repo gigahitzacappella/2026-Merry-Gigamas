@@ -272,9 +272,23 @@
     </section>
 
     <!-- 팀 소개 팝업 -->
-    <dialog class="modal" id="team-modal">
-      <div class="modal-inner">
-        <img id="modal-photo" alt="" />
+<dialog class="modal" id="team-modal">
+  <div class="modal-inner">
+
+    <!-- 오른쪽 상단 X 버튼 -->
+    <button type="button" class="modal-close" aria-label="닫기">✕</button>
+
+    <img id="modal-photo" alt="" />
+
+    <div class="modal-body">
+      <h3 id="modal-name"></h3>
+      <p class="modal-members" id="modal-members"></p>
+      <p class="modal-intro" id="modal-intro"></p>
+      <div class="modal-songs" id="modal-songs"></div>
+    </div>
+
+  </div>
+</dialog>
         <div class="modal-body">
           <h3 id="modal-name"></h3>
           <p class="modal-members" id="modal-members"></p>
