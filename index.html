@@ -200,6 +200,7 @@
     }
     .modal-members { color: var(--sub); font-size: 0.9rem; margin: 4px 0 12px; }
     .modal-intro { white-space: pre-line; }
+    .modal-songs { margin-top: 22px;  padding-top: 18px;  border-top: 1px dashed var(--line);  color: var(--sub);  font-size: 0.95rem;  line-height: 1.8;  white-space: pre-line;}
     .modal-close {
       position: absolute;
       top: 10px;
@@ -273,13 +274,12 @@
     <!-- 팀 소개 팝업 -->
     <dialog class="modal" id="team-modal">
       <div class="modal-inner">
-        <button type="button" class="modal-close" aria-label="닫기">✕</button>
         <img id="modal-photo" alt="" />
         <div class="modal-body">
           <h3 id="modal-name"></h3>
           <p class="modal-members" id="modal-members"></p>
           <p class="modal-intro" id="modal-intro"></p>
-          <button type="button" class="modal-bottom-close">닫기</button>
+          <div class="modal-songs" id="modal-songs"></div>
         </div>     
       </div>
     </dialog>
@@ -319,18 +319,19 @@
       {
         name: "놀면뭐하니",
         songs: "소문의 낙원 · 어떻게 이별까지 사랑하겠어, 널 사랑하는 거지 · That's Christmas to Me",
+        songIntro: "소문의 낙원(악동뮤지션, 요셉 편곡)\n어떻게 이별까지 사랑하겠어, 널 사랑하는 거지(악동뮤지션, 강수경 편곡)\nThat's Christmas to Me (Pentatonix)",
         photo: "images/1.nol.jpg",
         members: "S 정진영 / A 김아영 / T 지창선 / Br 김태현 / B 최재원",
         intro: "무대가 없으면 만들면 되지, 놀면 뭐하니! 각자의 팀 사정으로 이번 시즌을 쉴 뻔했던 아카펠라 보컬들이 모여 만든 프로젝트 팀입니다. 결성과 동시에 다른 팀 스케줄까지 줄줄이 잡혀버린'전혀 놀지 못하는' 멤버들의 반전 하모니, 지금 만나보세요!"
       },
-      { name: "와글와글",     songs: "바람의 속삭임 · Silent Night", photo: "images/2.wagul.jpg",     members: "S 김지수 / A 박은정 / T 김동현 / Br 이상혁 / B 조계신", intro: "와글와글은 이번 시즌 처음 발을 내딛은 플러스팀입니다. 연습실에 모이면 노래보다 수다가 먼저 시작될 만큼 시끌벅적하지만, 음악이 흐르는 순간만큼은 서로의 목소리에 귀 기울이며 하나의 하모니를 만들어가고 있습니다. 아직은 서툴지만 누구보다 즐겁게 준비한 첫 무대, 와글와글의 신선한 하모니를 즐겨주세요!" },
-      { name: "MENIP",        songs: "One Call Away · You", photo: "images/3.menip.jpg",     members: "T 안건영 / T 박원희 / Br 지창선 / Br 구명석 / B 남종식", intro: "남자들(MEN)이 맨입으로 목소리만 모아 노래하는 유일한 남성 플러스팀 MENIP 입니다! 결코 쉽지 않은 여정이었지만 저희들의 첫 공연을 기가히츠에서 함께 할 수 있어서 행복합니다! 🫡🎶 처음이라 어색하고 부족한 부분이 있을 순 있겠지만 최선을 다할테니 큰 응원 부탁드립니다! 👍" },
-      { name: "재누이",       songs: "Jumalo · Titity, Tatatoj · Atkal Un No Jauna", photo: "images/4.jaenui.jpg",    members: "S 탁현정 / M 김현화 / A 백이화 / T 장주연 / Br 김민지 / B 최재원", intro: "막내 재원이와 다섯 누이가 모인 아카펠라 팀, 재원과 오누이입니다. 다들 아는 노래 한 곡쯤 고를 법도 한데, 저희는 그런 거 없이 라트비아, 리투아니아의 곡을 골라왔습니다. 제목부터 발음 연습이 필요한, 범상치 않은 노래 세 곡! 처음 듣는 게 정상입니다. 편하게, 재밌게 즐겨주세요!" },
-      { name: "오성과 화음",  songs: "You've Got a Friend in Me · I Believe", photo: "images/5.osung.jpg",    members: "S 박소다 / A 최은주 / T 김윤호 / Br 손윤호 / B 허용찬 / P 김현화", intro: "오성과 화음은 다섯 명의 성(姓)이 모두 다른 사람이 모여 함께 화음을 만들어가가자는 의미에서 만들어진 플러스팀입니다. 아직은 서툴지만 서로의 목소리에 귀 기울이고, 함께 배우며 조금씩 하나의 하모니를 만들어가고 있습니다." },
-      { name: "INTPO",        songs: "Ebb Tide · And So it Goes", photo: "images/6.intpo.jpg",     members: "T 박현서 / T 김준 / Br 최효철 / B 조계신", intro: "INTP 성격 4명이 모인 걸로 모자라 혈액형까지 모조리 O형이라는 소름돋는 사실! 인티포의 특별한 화음을 즐겨주세요~" },
-      { name: "개돼지",       songs: "Issues · Merry Christmas, Happy Holidays · Dynamite×Butter", photo: "images/7.gae.jpg",    members: "S 최지은 / A 손규원 / T 손윤호 / Br/P 강병범 / B 이종성", intro: "코로나로 기가히츠뿐만 아니라 아카펠라의 숨통이 막혀있던 시절 용기있게 결성된 팀으로, 우연히 개띠와 돼지띠 멤버들로 구성되어 있어 팀명을 개돼지로 하게 되었습니다. 바쁜 현생 속에도 마음 한 구석에는 항상 노래에 대한 열정을 품고 살아가고 있답니다! 크리스마스를 맞아 흥이 넘치는 노래를 많이많이 준비했으니 맘껏 즐겨주세요!" },
-      { name: "ETA",          songs: "Bumblebee · Santamagic", photo: "images/8.eta.jpg",       members: "S 김소연 / A 김현화 / T 박현서 / Br 지창선 / B 정호영", intro: "오랜 기간동안 리얼그룹의 노래를 하고싶다는 욕망을 보인 네 명의 멤버. 드디어 소프라노 소연이라는 별을 찾았습니다! 하지만 그들은 연습에 도착하지 못한 리더를 애타게 부르는데... 음악만큼은 완벽한 호흡으로, 등장 시간만큼은 조금 자유로운 ETA⏰" },
-      { name: "그루브칠드런", songs: "Isn't She Lovely · Can We Talk · Dancing Queen", photo: "images/9.groove.jpg",    members: "S 최지은 / S 탁현정 / A 전민아 / T 이형원 / Br 최효철 / B 정호영 / P 최명기", intro: "올해로 결성 11주년을 맞이한 기가히츠의 실력파 7인조 아카펠라 그룹, 그루브칠드런(Groove7dren)입니다. 일곱 개의 서로 다른 목소리로 풍성한 하모니와 섬세한 그루브를 만들어가며, 오랜 시간 함께 음악을 즐겨온 팀입니다. 지난 7월 단독공연을 마치고, 매년 함께했던 기가히츠 정기공연 무대에 드디어 다시 인사드리게 되었습니다. 그리웠던 무대, 반가운 사람들, 그리고 함께 나눌 수 있는 음악이 있기에 더욱 설레는 순간입니다. 오랫동안 쌓아온 저희만의 하모니와 그루브로 오늘 이 무대를 멋지게 채워보겠습니다!" }
+      { name: "와글와글",     songs: "바람의 속삭임 · Silent Night", songIntro: "바람의 속삭임(M-seed)\nSilent Night (Pentatonix)",   photo: "images/2.wagul.jpg",     members: "S 김지수 / A 박은정 / T 김동현 / Br 이상혁 / B 조계신", intro: "와글와글은 이번 시즌 처음 발을 내딛은 플러스팀입니다. 연습실에 모이면 노래보다 수다가 먼저 시작될 만큼 시끌벅적하지만, 음악이 흐르는 순간만큼은 서로의 목소리에 귀 기울이며 하나의 하모니를 만들어가고 있습니다. 아직은 서툴지만 누구보다 즐겁게 준비한 첫 무대, 와글와글의 신선한 하모니를 즐겨주세요!" },
+      { name: "MENIP",        songs: "One Call Away · You",          songIntro: "One Call Away (Charlie Puth, Dad Harmony Cover)\nYou (The Blenders)",  photo: "images/3.menip.jpg",     members: "T 안건영 / T 박원희 / Br 지창선 / Br 구명석 / B 남종식", intro: "남자들(MEN)이 맨입으로 목소리만 모아 노래하는 유일한 남성 플러스팀 MENIP 입니다! 결코 쉽지 않은 여정이었지만 저희들의 첫 공연을 기가히츠에서 함께 할 수 있어서 행복합니다! 🫡🎶 처음이라 어색하고 부족한 부분이 있을 순 있겠지만 최선을 다할테니 큰 응원 부탁드립니다! 👍" },
+      { name: "재누이",       songs: "Jumalo · Titity, Tatatoj · Atkal Un No Jauna", songIntro: "Jumalo (라트비아 전통 민요, Latvian Voices)\n풍요와 번영을 기원하는 라트비아 민요로, 한 청년이 수도 리가에서 귀한 보물과 행운을 상징하는 말을 고향으로 가져오는 이야기를 담고 있다. 반복되는 후렴구 ‘Jumalo’는 풍요와 다산을 노래하는 민요에 등장하는 독특한 표현이다. 힘찬 리듬과 역동적인 화성을 통해 라트비아 전통 음악의 생명력을 느낄 수 있다.\n\nTitity, Tatatoj(리투아니아 전통 민요,Latvian Voices)\n유네스코 인류무형문화유산에 등재된 리투아니아의 전통 다성음악 수타르티네(Sutartinė) 양식의 곡으로, 서로 다른 선율과 가사가 동시에 울려 퍼지는 것이 특징이다. Latvian Voices는 ‘화합하다’라는 수타르티네의 어원에 의미를 더해, 이웃 나라 리투아니아와의 우정과 연대, 평화로운 공존을 염원하며 만든 곡.\n\nAtkal Un No Jauna (다시, 그리고 새롭게, Latvian Voices)\n팬데믹 시기에 기획된 2023년 앨범 《Atzīšanās》(고백)에 수록된 창작곡이다. 물이 빠져나간 해변과 민들레가 피어난 초원, 그곳에서 뛰노는 흰 말의 모습을 통해 삶의 상실과 재생을 시적으로 표현한다. 떠나가는 것과 새롭게 찾아오는 것, 끝과 시작이 교차하는 삶의 순환 속에서 희망을 이야기한다.", photo: "images/4.jaenui.jpg",    members: "S 탁현정 / M 김현화 / A 백이화 / T 장주연 / Br 김민지 / B 최재원", intro: "막내 재원이와 다섯 누이가 모인 아카펠라 팀, 재원과 오누이입니다."},
+      { name: "오성과 화음",  songs: "You've Got a Friend in Me · I Believe", songIntro: "You've Got a Friend in Me (Randy Newman, 다이아 편곡)\nI Believe (신승훈, 강수경 편곡)", photo: "images/5.osung.jpg",    members: "S 박소다 / A 최은주 / T 김윤호 / Br 손윤호 / B 허용찬 / P 김현화", intro: "오성과 화음은 다섯 명의 성(姓)이 모두 다른 사람이 모여 함께 화음을 만들어가가자는 의미에서 만들어진 플러스팀입니다. 아직은 서툴지만 서로의 목소리에 귀 기울이고, 함께 배우며 조금씩 하나의 하모니를 만들어가고 있습니다." },
+      { name: "INTPO",        songs: "Ebb Tide · And So it Goes", songIntro: "Ebb Tide (Tim Waurick)\nAnd So it Goes (The Dutch Tenors)", photo: "images/6.intpo.jpg",     members: "T 박현서 / T 김준 / Br 최효철 / B 조계신", intro: "INTP 성격 4명이 모인 걸로 모자라 혈액형까지 모조리 O형이라는 소름돋는 사실! 인티포의 특별한 화음을 즐겨주세요~" },
+      { name: "개돼지",       songs: "Issues · Merry Christmas, Happy Holidays · Dynamite×Butter", songIntro: "Issues (Julia Michaels, Pentatonix Cover)\nMerry Christmas, Happy Holidays (N'Sync, Pentatonix Cover)\nDynamite×Butter (BTS, Pentatonix Cover)", photo: "images/7.gae.jpg",    members: "S 최지은 / A 손규원 / T 손윤호 / Br/P 강병범 / B 이종성", intro: "코로나로 기가히츠뿐만 아니라 아카펠라의 숨통이 막혀있던 시절 용기있게 결성된 팀으로, 우연히 개띠와 돼지띠 멤버들로 구성되어 있어 팀명을 개돼지로 하게 되었습니다. 바쁜 현생 속에도 마음 한 구석에는 항상 노래에 대한 열정을 품고 살아가고 있답니다! 크리스마스를 맞아 흥이 넘치는 노래를 많이많이 준비했으니 맘껏 즐겨주세요!" },
+      { name: "ETA",          songs: "Bumblebee · Santamagic", songIntro: "Bumblebee (The Real Group)\nSantamagic (The Real Group)", photo: "images/8.eta.jpg",       members: "S 김소연 / A 김현화 / T 박현서 / Br 지창선 / B 정호영", intro: "오랜 기간동안 리얼그룹의 노래를 하고싶다는 욕망을 보인 네 명의 멤버. 드디어 소프라노 소연이라는 별을 찾았습니다! 하지만 그들은 연습에 도착하지 못한 리더를 애타게 부르는데... 음악만큼은 완벽한 호흡으로, 등장 시간만큼은 조금 자유로운 ETA⏰" },
+      { name: "그루브칠드런", songs: "Isn't She Lovely · Can We Talk · Dancing Queen", songIntro: "Isn't She Lovely (Stevie Wonder, 아말 편곡)\nCan We Talk (Sheer Element)\nDancing Queen (ABBA, The Real Group Cover)", photo: "images/9.groove.jpg",    members: "S 최지은 / S 탁현정 / A 전민아 / T 이형원 / Br 최효철 / B 정호영 / P 최명기", intro: "올해로 결성 11주년을 맞이한 기가히츠의 실력파 7인조 아카펠라 그룹, 그루브칠드런(Groove7dren)입니다. 일곱 개의 서로 다른 목소리로 풍성한 하모니와 섬세한 그루브를 만들어가며, 오랜 시간 함께 음악을 즐겨온 팀입니다. 지난 7월 단독공연을 마치고, 매년 함께했던 기가히츠 정기공연 무대에 드디어 다시 인사드리게 되었습니다. 그리웠던 무대, 반가운 사람들, 그리고 함께 나눌 수 있는 음악이 있기에 더욱 설레는 순간입니다. 오랫동안 쌓아온 저희만의 하모니와 그루브로 오늘 이 무대를 멋지게 채워보겠습니다!" }
     ];
     // =============================================
 
@@ -340,6 +341,7 @@
     const nameEl  = document.getElementById("modal-name");
     const members = document.getElementById("modal-members");
     const intro   = document.getElementById("modal-intro");
+    const songIntro = document.getElementById("modal-songs");
 
     // 팀 목록 만들기
     teams.forEach((team) => {
@@ -368,6 +370,8 @@
       members.textContent = team.members || "";
       members.style.display = team.members ? "block" : "none";
       intro.textContent   = team.intro || "";
+      songIntro.textContent = team.songIntro || "";
+      songIntro.style.display = team.songIntro ? "block" : "none";
 
       if (team.photo) {
         photo.style.display = "block";
@@ -385,7 +389,6 @@
 
     // 닫기: X 버튼, 바깥 영역 클릭, ESC 키(기본 지원)
     modal.querySelector(".modal-close").addEventListener("click", () => modal.close());
-    modal.querySelector(".modal-bottom-close").addEventListener("click", () => modal.close());
     modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
   </script>
 </body>
